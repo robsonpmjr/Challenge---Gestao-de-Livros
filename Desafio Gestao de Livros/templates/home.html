@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+{% block title %}Home - Minha Biblioteca{% endblock %}
+
+{% block content %}
+<div class="centered-box">
+    <h2>Bem-vindo à sua biblioteca pessoal!</h2>
+    {% if 'user_email' in session %}
+        <a href="{{ url_for('books_list') }}" class="main-btn">Meus Livros</a>
+        <a href="{{ url_for('profile') }}" class="main-btn">Meu Perfil</a>
+    {% else %}
+        <a href="{{ url_for('login') }}" class="main-btn">Login</a>
+        <a href="{{ url_for('register') }}" class="main-btn">Registrar</a>
+    {% endif %}
+</div>
+{% endblock %}

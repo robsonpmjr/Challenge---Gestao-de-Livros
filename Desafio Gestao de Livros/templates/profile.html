@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h1>Perfil</h1>
+
+<!-- Botão para mostrar o formulário -->
+<button id="toggle-profile-btn" class="option-btn">Ver/Atualizar Perfil</button>
+
+<!-- Formulário escondido inicialmente -->
+<div id="profile-form" style="display:none; margin-top:20px;">
+    <form method="POST">
+        <input type="text" name="name" value="{{ user.name }}" placeholder="Nome" required>
+        <input type="email" name="email" value="{{ user.email }}" placeholder="E-mail" required>
+        <button type="submit">Atualizar</button>
+    </form>
+</div>
+
+<div class="button-group" style="justify-content:center; margin-top:15px;">
+    <a href="{{ url_for('books_list') }}" class="option-btn">Meus Livros</a>
+    <a href="{{ url_for('delete_account') }}" class="option-btn delete-btn">Excluir Conta</a>
+    <a href="{{ url_for('logout') }}" class="option-btn">Sair</a>
+</div>
+
+<script>
+    // Alterna visibilidade do formulário
+    const toggleBtn = document.getElementById('toggle-profile-btn');
+    const profileForm = document.getElementById('profile-form');
+
+    toggleBtn.addEventListener('click', () => {
+        if(profileForm.style.display === 'none') {
+            profileForm.style.display = 'block';
+        } else {
+            profileForm.style.display = 'none';
+        }
+    });
+</script>
+
+{% endblock %}
